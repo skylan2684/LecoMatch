@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leco Math Game</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Plan: bitácora de campo nocturna. Azul marino de la LECO, verde cronómetro como acento,
    tipografía condensada de parte de jornada. Tablero cuadrado centrado, HUD arriba. */
@@ -18,8 +15,8 @@
   --mute:#9db1d8;
   --green:#34c46e;
   --amber:#f5b83d;
-  --display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
-  --body:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --display:'sans-serif-condensed','Roboto Condensed','Barlow Condensed','Arial Narrow',Arial,sans-serif;
+  --body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -617,7 +614,7 @@ footer b{font-family:var(--display);font-weight:700;font-size:14px;letter-spacin
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     pops.forEach(p => {
       ctx.globalAlpha = Math.min(1, p.life * 1.6);
-      ctx.font = '800 ' + Math.round(cell * .42) + 'px "Barlow Condensed","Arial Narrow",sans-serif';
+      ctx.font = '800 ' + Math.round(cell * .42) + 'px sans-serif-condensed,"Roboto Condensed","Arial Narrow",sans-serif';
       ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(8,16,36,.9)'; ctx.strokeText(p.text, p.x, p.y);
       ctx.fillStyle = p.col; ctx.fillText(p.text, p.x, p.y);
     });

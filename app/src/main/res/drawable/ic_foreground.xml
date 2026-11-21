@@ -4,10 +4,7 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- fondo azul oscuro -->
-    <path
-        android:fillColor="#0A1730"
-        android:pathData="M22,0H86A22,22 0 0 1 108,22V86A22,22 0 0 1 86,108H22A22,22 0 0 1 0,86V22A22,22 0 0 1 22,0Z" />
+    <group android:scaleX="0.62" android:scaleY="0.62" android:pivotX="54" android:pivotY="54">
     <!-- cronómetro verde -->
     <path
         android:fillColor="#00000000"
@@ -52,4 +49,5 @@
     <path
         android:fillColor="#E8F1FF"
         android:pathData="M18,96A5,5 0 1 0 28,96A5,5 0 1 0 18,96Z" />
+    </group>
 </vector>
