@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- fondo azul oscuro -->
+    <path
+        android:fillColor="#0A1730"
+        android:pathData="M22,0H86A22,22 0 0 1 108,22V86A22,22 0 0 1 86,108H22A22,22 0 0 1 0,86V22A22,22 0 0 1 22,0Z" />
+    <!-- cronómetro verde -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#34C46E"
+        android:strokeWidth="5"
+        android:pathData="M56,38A20,20 0 1 0 96,38A20,20 0 1 0 56,38Z" />
+    <path
+        android:fillColor="#34C46E"
+        android:pathData="M72,12H80V17H72Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#34C46E"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M76,38L84,28" />
+    <!-- camioneta blanca -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,80L12,62L44,62L44,46L62,46L77,62L96,62L96,80Z" />
+    <path
+        android:fillColor="#0A1730"
+        android:pathData="M49,51L60,51L70,62L49,62Z" />
+    <!-- máquina en la tina -->
+    <path
+        android:fillColor="#9DB1D8"
+        android:pathData="M16,51H38V62H16Z" />
+    <!-- ruedas -->
+    <path
+        android:fillColor="#1B2D52"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M24,82A8,8 0 1 0 40,82A8,8 0 1 0 24,82Z" />
+    <path
+        android:fillColor="#1B2D52"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M68,82A8,8 0 1 0 84,82A8,8 0 1 0 68,82Z" />
+    <!-- nube de fumigación -->
+    <path
+        android:fillColor="#E8F1FF"
+        android:pathData="M8,92A6,6 0 1 0 20,92A6,6 0 1 0 8,92Z" />
+    <path
+        android:fillColor="#E8F1FF"
+        android:pathData="M18,96A5,5 0 1 0 28,96A5,5 0 1 0 18,96Z" />
+</vector>
