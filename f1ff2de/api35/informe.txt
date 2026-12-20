@@ -4,7 +4,7 @@ OK  instalación limpia: menú con «Iniciar jornada 1»
 AVISO versión HTML: botón de sonido tocado por posición
 OK  actualización encima de la versión HTML: abre el menú
 OK  pasó el ajuste de sonido de la versión HTML (Sonido: no)
-text="19" 
+text="14" 
 OK  atrás vuelve al menú
 OK  lista de jornadas
 OK  la app sigue abierta

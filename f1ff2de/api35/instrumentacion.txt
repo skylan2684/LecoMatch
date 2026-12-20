@@ -1,7 +1,7 @@
 
 com.donpinol.lecomathgame.MigracionTest:..
 
-Time: 6.315
+Time: 3.221
 
 OK (2 tests)
 
