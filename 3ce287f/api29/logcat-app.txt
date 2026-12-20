@@ -1,0 +1,16 @@
+12-20 13:35:05.907  1772  1772 V installd: DexInv: --- END '/data/app/com.donpinol.lecomathgame-hdh1stFDiaapBFFtnRR9Tw==/base.apk' (success) ---
+12-20 13:35:05.912  1911  1958 I ActivityManager: Force stopping com.donpinol.lecomathgame appid=10119 user=0: pkg removed
+12-20 13:35:05.960  1911  1943 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 13:35:05.961  1911  1943 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-20 13:35:05.961  1911  1943 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-20 13:35:05.961  1911  1943 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 13:35:05.961  1911  1943 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-20 13:35:05.961  1911  1943 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-20 13:35:06.145  4151  4151 W Monkey  : args: [-p, com.donpinol.lecomathgame, -c, android.intent.category.LAUNCHER, 1]
+12-20 13:35:06.146  4151  4151 W Monkey  :  arg: "com.donpinol.lecomathgame"
+12-20 13:35:06.146  4151  4151 W Monkey  : data="com.donpinol.lecomathgame"
+12-20 13:35:06.165  1911  1926 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.donpinol.lecomathgame/com.donpinol.lecomatch.MainActivity} from uid 2000
+12-20 13:35:06.237  1911  1944 I ActivityManager: Start proc 4164:com.donpinol.lecomathgame/u0a119 for activity {com.donpinol.lecomathgame/com.donpinol.lecomatch.MainActivity}
+12-20 13:35:07.413  1911  1942 I ActivityTaskManager: Displayed com.donpinol.lecomathgame/com.donpinol.lecomatch.MainActivity: +1s228ms
+12-20 13:35:07.553  1911  1944 I ActivityManager: Start proc 4215:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0i2 for  {com.donpinol.lecomathgame/org.chromium.content.app.SandboxedProcessService0}
+12-20 13:35:11.985  4164  4339 D ProfileInstaller: Installing profile for com.donpinol.lecomathgame
