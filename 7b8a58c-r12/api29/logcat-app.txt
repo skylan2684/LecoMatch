@@ -1,0 +1,25 @@
+12-20 15:07:22.984  1908  2814 I ActivityManager: Force stopping com.donpinol.lecomathgame appid=10119 user=0: from pid 4138
+12-20 15:07:22.984  1908  2814 I ActivityManager: Killing 3807:com.donpinol.lecomathgame/u0a119 (adj 700): stop com.donpinol.lecomathgame
+12-20 15:07:22.985  1908  2814 W ActivityTaskManager: Force removing ActivityRecord{b901d7e u0 com.donpinol.lecomathgame/com.donpinol.lecomatch.MainActivity t7 f}: app died, no saved state
+12-20 15:07:23.242  1908  1934 I ActivityManager: Force stopping com.donpinol.lecomathgame appid=10119 user=-1: installPackageLI
+12-20 15:07:23.243  1908  1947 I PackageManager: Update package com.donpinol.lecomathgame code path from /data/app/com.donpinol.lecomathgame-PpWo6oy_tfDrhJgjWF14pA== to /data/app/com.donpinol.lecomathgame-Ytp50i96k7Eyx9n1wjbrDw==; Retain data and using new
+12-20 15:07:23.243  1908  1947 I PackageManager: Update package com.donpinol.lecomathgame resource path from /data/app/com.donpinol.lecomathgame-PpWo6oy_tfDrhJgjWF14pA== to /data/app/com.donpinol.lecomathgame-Ytp50i96k7Eyx9n1wjbrDw==; Retain data and using new
+12-20 15:07:23.267  1908  1947 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/com.donpinol.lecomathgame-Ytp50i96k7Eyx9n1wjbrDw==/base.apk pkg=com.donpinol.lecomathgame isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/com.donpinol.lecomathgame-Ytp50i96k7Eyx9n1wjbrDw==/oat classLoaderContext=PCL[]
+12-20 15:07:23.267  1784  2577 V installd: DexInv: --- BEGIN '/data/app/com.donpinol.lecomathgame-Ytp50i96k7Eyx9n1wjbrDw==/base.apk' ---
+12-20 15:07:23.275  4152  4152 I dex2oat : /apex/com.android.runtime/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/com.donpinol.lecomathgame-Ytp50i96k7Eyx9n1wjbrDw== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-20 15:07:24.210  1784  2577 V installd: DexInv: --- END '/data/app/com.donpinol.lecomathgame-Ytp50i96k7Eyx9n1wjbrDw==/base.apk' (success) ---
+12-20 15:07:24.214  1908  1947 I ActivityManager: Force stopping com.donpinol.lecomathgame appid=10119 user=0: pkg removed
+12-20 15:07:24.231  1908  1934 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 15:07:24.231  1908  1934 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-20 15:07:24.231  1908  1934 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-20 15:07:24.231  1908  1934 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 15:07:24.232  1908  1934 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-20 15:07:24.232  1908  1934 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.donpinol.lecomathgame flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-20 15:07:24.412  4165  4165 W Monkey  : args: [-p, com.donpinol.lecomathgame, -c, android.intent.category.LAUNCHER, 1]
+12-20 15:07:24.412  4165  4165 W Monkey  :  arg: "com.donpinol.lecomathgame"
+12-20 15:07:24.412  4165  4165 W Monkey  : data="com.donpinol.lecomathgame"
+12-20 15:07:24.422  1908  2608 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.donpinol.lecomathgame/com.donpinol.lecomatch.MainActivity} from uid 2000
+12-20 15:07:24.439  1908  1935 I ActivityManager: Start proc 4178:com.donpinol.lecomathgame/u0a119 for activity {com.donpinol.lecomathgame/com.donpinol.lecomatch.MainActivity}
+12-20 15:07:25.741  1908  1933 I ActivityTaskManager: Displayed com.donpinol.lecomathgame/com.donpinol.lecomatch.MainActivity: +1s314ms
+12-20 15:07:25.875  1908  1935 I ActivityManager: Start proc 4232:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0i3 for  {com.donpinol.lecomathgame/org.chromium.content.app.SandboxedProcessService0}
+12-20 15:07:30.701  4178  4358 D ProfileInstaller: Installing profile for com.donpinol.lecomathgame
