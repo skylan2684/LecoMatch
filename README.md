@@ -1,15 +1,36 @@
 # Leco Math Game
 
-Juego de combinar piezas con temática LECO (camioneta, máquina, cronómetro, nube de fumigación, bidón y zancudo). 100 jornadas, estrellas por jornada, sonidos sintetizados.
+Juego de combinar piezas con temática LECO (camioneta, máquina, cronómetro, nube de fumigación, bidón y zancudo).
+100 jornadas con meta y movimientos, estrellas, piezas especiales al juntar 4 o más, sonidos. Sin internet; el avance queda en el teléfono.
 
-App Android (WebView) con el juego en `app/src/main/assets/index.html`.
+Desde la **2.0.0** es una app Android nativa en **Kotlin + Jetpack Compose** (antes, hasta la 1.0.1, era un juego HTML/JavaScript dentro de un WebView).
 
-## Compilar
+## Estructura
+- `app/src/main/java/com/donpinol/lecomathgame/juego/Reglas.kt`: reglas puras (tablero 8×8, líneas, especiales, explosión 3×3, caída, configuración de las 100 jornadas, estrellas). Sin Android: se prueban en la computadora.
+- `juego/Progreso.kt`: avance (jornada máxima, estrellas, récords) con el mismo JSON que usaba la versión HTML.
+- `Juego.kt`: la partida en marcha (estado, animaciones, jugadas, fin de jornada).
+- `Dibujo.kt`: los íconos de las piezas (mismos trazos que la versión HTML).
+- `Sonido.kt`: los sonidos se sintetizan al abrir el juego (mismos tonos que la versión HTML), se guardan como WAV en la caché y suenan con SoundPool.
+- `ui/Pantallas.kt`: pantallas (encabezado, marcador, meta, tablero, menú, jornadas, fin).
+- `Migracion.kt` + `assets/migrar.html`: pasa el avance y el ajuste de sonido de la versión HTML (estaban en el localStorage del WebView) a la versión nueva, una sola vez.
 
-GitHub Actions compila el APK en cada push a `main` y lo publica como release al subir una etiqueta `vX.Y.Z`.
+## Reglas (iguales a la 1.0.1)
+- Jornada n: movimientos = 22 + n/10; meta = máx(8, redondeo(mov × (0,45 + 0,9·(n−1)/99) × mult)). Desde la 6, cada 3 jornadas la meta es juntar otra pieza (mult 0,85); si no, zancudos. Hasta la 15 no salen bidones.
+- 10 puntos por pieza, +20 por explosión, multiplicado por el combo. Al terminar, +20 por movimiento sobrante.
+- Estrellas: ≥30 % de movimientos sobrantes = 3, ≥10 % = 2, si no 1. Cada 5 jornadas, mensaje de viernes (mantenimiento).
+- Mejoras: el botón atrás vuelve al menú (antes cerraba el juego); la lista de jornadas abre cerca de la última desbloqueada.
 
-El APK de lanzamiento sale **sin firmar** (`LecoMathGame-unsigned.apk`). La firma DonPinol la hace Work en el firmador central; no hay llaves en este repositorio.
+## Compilar y probar
+GitHub Actions (`.github/workflows/build.yml`). **El repositorio es público, así que estas corridas no gastan los minutos de la cuenta.**
+1. `compilar`: pruebas de las reglas (`testReleaseUnitTest`) y APK de lanzamiento **sin firmar** (`LecoMathGame-unsigned.apk`).
+2. `emulador` (Android 10 y 15): prueba de la migración, instalación limpia, instalación encima de la versión HTML 1.0.1 (con el sonido apagado en ella), jugar al azar, botón atrás, lista de jornadas, sin cierres. Capturas e informe en la rama `capturas`, carpeta = commit.
+3. `publicar` (solo con etiqueta `vX.Y.Z`): crea el Release con la APK sin firmar que pasó las pruebas.
 
-applicationId definitivo: `com.donpinol.lecomathgame`.
+## Firma y tienda
+- Mismo `applicationId` (`com.donpinol.lecomathgame`) y misma firma DonPinol que la 1.0.1, para que se instale encima sin desinstalar y sin perder el avance.
+- La firma la hace el repo central `DonPinol-Firma` (se aprueba el SHA-256 exacto de la APK en `apks-aprobadas.txt` y se corre «Firmar APK DonPinol»).
+- Luego la APK firmada va a `DonPinol-Store/apks/` y se actualiza `catalog.json` (solo la última versión en la tienda).
+- Para una nueva versión: subir `versionCode` y `versionName` en `app/build.gradle.kts`. Ojo: `tools/publicar.py` de la tienda saca el versionCode del último número de la etiqueta; para esta app hay que poner el versionCode a mano en el catálogo.
 
-Para una nueva versión, subir `versionCode` y `versionName` en `app/build.gradle.kts`.
+## Bitácora
+- **20 dic 2026 (Iris/Claude) — 2.0.0, rehecha en Kotlin** a pedido de Pinol. Ver abajo «Estado».

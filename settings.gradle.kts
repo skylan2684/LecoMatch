@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "LecoMatch"
+rootProject.name = "LecoMathGame"
 include(":app")

@@ -1,39 +1,95 @@
-name: Compilar APK
+# El repositorio es público: las corridas de Actions aquí no gastan los minutos de la cuenta.
+name: Compilar y probar
 
 on:
   push:
-    branches: [main]
+    branches: [main, kotlin]
     tags: ['v*']
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  build:
+  compilar:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Compilar (APK de lanzamiento sin firmar)
-        run: gradle assembleRelease --no-daemon
-
-      - name: Dejar el APK listo
+      - name: Pruebas de las reglas y compilación
+        run: ./gradlew --no-daemon testReleaseUnitTest assembleRelease assembleDebug assembleDebugAndroidTest
+      - name: Dejar las APK listas
         run: |
-          mkdir -p out
-          cp app/build/outputs/apk/release/*.apk out/LecoMathGame-unsigned.apk
+          mkdir -p out pruebas
+          cp app/build/outputs/apk/release/app-release-unsigned.apk out/LecoMathGame-unsigned.apk
+          cp app/build/outputs/apk/debug/app-debug.apk pruebas/
+          cp app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk pruebas/
+          sha256sum out/LecoMathGame-unsigned.apk | tee out/sha256.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: out/ }
+      - uses: actions/upload-artifact@v4
+        with: { name: pruebas, path: pruebas/ }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: informes, path: app/build/reports/ }
 
-      - name: Publicar release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+  emulador:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 29
+            target: default
+          - api: 35
+            target: google_apis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: out }
+      - uses: actions/download-artifact@v4
+        with: { name: pruebas, path: pruebas }
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Probar en emulador
+        uses: reactivecircus/android-emulator-runner@v2
         with:
-          files: out/LecoMathGame-unsigned.apk
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash .github/emu/probar.sh ${{ matrix.api }}
+      - name: Subir capturas a la rama «capturas»
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/emu/subir-capturas.sh ${{ matrix.api }}
+
+  publicar:
+    needs: [compilar, emulador]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: out }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/LecoMathGame-unsigned.apk
+            out/sha256.txt
