@@ -1,0 +1,12 @@
+== API 29 ==
+OK  migración: OK (2 tests)
+OK  instalación limpia: menú con «Iniciar jornada 1»
+AVISO versión HTML: botón de sonido tocado por posición
+OK  actualización encima de la versión HTML: abre el menú
+AVISO tras actualizar sigue «Sonido: sí» (ver captura 03: puede que el toque por posición no le diera al botón)
+OK  se completó una jornada jugando al azar
+text="18" 
+AVISO atrás no mostró el menú
+OK  la app sigue abierta
+OK  sin cierres inesperados
+RESULTADO: BIEN
