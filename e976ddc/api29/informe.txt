@@ -1,0 +1,11 @@
+== API 29 ==
+OK  migración: OK (2 tests)
+OK  instalación limpia: menú con «Iniciar jornada 1»
+AVISO no se pudo apagar el sonido en la versión HTML (no se ve su botón)
+OK  actualización encima de la versión HTML: abre el menú
+text="13" 
+OK  atrás vuelve al menú
+OK  lista de jornadas
+OK  la app sigue abierta
+OK  sin cierres inesperados
+RESULTADO: BIEN
