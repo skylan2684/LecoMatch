@@ -33,7 +33,9 @@ PY
 }
 tocar() { local p; p=$(buscar "$1") || return 1; set -- $p; adb shell input tap "$1" "$2"; }
 hay() { buscar "$1" >/dev/null; }
-esperar() { for i in $(seq 1 "${2:-20}"); do hay "$1" && return 0; sleep 1; done; return 1; }
+# El emulador a veces muestra «Pixel Launcher isn't responding» (falla del emulador, no del juego): se cierra con «Wait».
+dialogos() { if grep -qi "isn.t responding\|no responde" v.xml 2>/dev/null; then tocar "Wait" || tocar "Esperar" || adb shell input keyevent KEYCODE_BACK; sleep 1; fi; }
+esperar() { for i in $(seq 1 "${2:-20}"); do hay "$1" && return 0; dialogos; sleep 1; done; return 1; }
 
 adb wait-for-device
 adb shell settings put global window_animation_scale 0 || true
@@ -65,6 +67,7 @@ if curl -fsSL -o vieja-sin.apk https://github.com/skylan2684/LecoMatch/releases/
   abrir
   sleep 10
   cap 02-version-html
+  volcar; dialogos; volcar; dialogos
   if esperar "Sonido: sí" 10 && tocar "Sonido: sí"; then
     VIEJA_OK=1; log "OK  versión HTML: botón de sonido tocado (encontrado por texto)"
   else
