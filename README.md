@@ -23,7 +23,7 @@ Desde la **2.0.0** es una app Android nativa en **Kotlin + Jetpack Compose** (an
 ## Compilar y probar
 GitHub Actions (`.github/workflows/build.yml`). **El repositorio es público, así que estas corridas no gastan los minutos de la cuenta.**
 1. `compilar`: pruebas de las reglas (`testReleaseUnitTest`) y APK de lanzamiento **sin firmar** (`LecoMathGame-unsigned.apk`).
-2. `emulador` (Android 10 y 15): prueba de la migración, instalación limpia, instalación encima de la versión HTML 1.0.1 (con el sonido apagado en ella), jugar al azar, botón atrás, lista de jornadas, sin cierres. Capturas e informe en la rama `capturas`, carpeta = commit.
+2. `emulador` (Android 10 y 15): prueba de la migración, instalación limpia, instalación encima de la versión HTML 1.0.1 (con el sonido apagado en ella), jugar al azar, botón atrás, lista de jornadas, sin cierres. Capturas e informe en la rama `capturas`, carpeta = commit-rNúmeroDeCorrida.
 3. `publicar` (solo con etiqueta `vX.Y.Z`): crea el Release con la APK sin firmar que pasó las pruebas.
 
 ## Firma y tienda
@@ -34,3 +34,9 @@ GitHub Actions (`.github/workflows/build.yml`). **El repositorio es público, as
 
 ## Bitácora
 - **20 dic 2026 (Iris/Claude) — 2.0.0, rehecha en Kotlin** a pedido de Pinol. Ver abajo «Estado».
+
+## Estado (20 dic 2026)
+- Hecho: juego en Kotlin, 12 pruebas de reglas (las 100 jornadas dan igual que la versión HTML), emulador Android 10 y 15 en verde (corrida del 20 dic 13:44 UTC, commit f1ff2de).
+- Problema visto: en la corrida de `main` (14:00 UTC) falló en Android 10 la prueba instrumentada de migración, en el paso que *prepara* datos viejos (el WebView de la prueba quedaba sin referencia y no terminaba de cargar). Se corrigió la prueba (referencia fuerte, 60 s). El código del juego no cambió.
+- En Android 10 del emulador, la versión HTML vieja no dibuja sus botones (WebView viejo del emulador), así que el paso del sonido desde la HTML solo se comprueba en Android 15 (ahí pasó: «Sonido: no» tras actualizar).
+- Pendiente: Release v2.0.0. Desde la sesión de Iris no se pueden empujar etiquetas; falta el sí de Pinol para que el CI cree el Release al empujar a `main`. Después: aprobar el SHA-256 en DonPinol-Firma, firmar y subir a la tienda (versionCode 3 a mano en catalog.json).

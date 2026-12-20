@@ -3,7 +3,7 @@
 set -u
 API="$1"
 [ -d "capturas/api$API" ] || exit 0
-SHA=$(git rev-parse --short HEAD)
+SHA="$(git rev-parse --short HEAD)-r${GITHUB_RUN_NUMBER:-0}"
 URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 rm -rf /tmp/cap
 if ! git clone -q --depth 1 --branch capturas "$URL" /tmp/cap 2>/dev/null; then
