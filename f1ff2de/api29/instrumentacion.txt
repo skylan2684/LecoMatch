@@ -1,8 +1,23 @@
 
-com.donpinol.lecomathgame.MigracionTest:..
+com.donpinol.lecomathgame.MigracionTest:
+Error in sinAvanceViejoQuedaEnCero(com.donpinol.lecomathgame.MigracionTest):
+java.lang.AssertionError: no se pudo escribir el localStorage
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.donpinol.lecomathgame.MigracionTest.escribirComoLaVersionVieja(MigracionTest.kt:45)
+	at com.donpinol.lecomathgame.MigracionTest.sinAvanceViejoQuedaEnCero(MigracionTest.kt:79)
+.
 
-Time: 0.576
+Time: 30.617
+There was 1 failure:
+1) sinAvanceViejoQuedaEnCero(com.donpinol.lecomathgame.MigracionTest)
+java.lang.AssertionError: no se pudo escribir el localStorage
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.donpinol.lecomathgame.MigracionTest.escribirComoLaVersionVieja(MigracionTest.kt:45)
+	at com.donpinol.lecomathgame.MigracionTest.sinAvanceViejoQuedaEnCero(MigracionTest.kt:79)
 
-OK (2 tests)
+FAILURES!!!
+Tests run: 2,  Failures: 1
 
 
