@@ -1,0 +1,12 @@
+== API 35 ==
+OK  migración: OK (2 tests)
+MAL instalación limpia: no apareció el menú
+AVISO versión HTML: botón de sonido tocado por posición
+OK  actualización encima de la versión HTML: abre el menú
+AVISO tras actualizar sigue «Sonido: sí» (ver captura 03: puede que el toque por posición no le diera al botón)
+text="16" 
+OK  atrás vuelve al menú
+OK  lista de jornadas
+OK  la app sigue abierta
+OK  sin cierres inesperados
+RESULTADO: CON FALLOS
