@@ -65,13 +65,17 @@ if curl -fsSL -o vieja-sin.apk https://github.com/skylan2684/LecoMatch/releases/
   abrir
   sleep 10
   cap 02-version-html
-  if esperar "Sonido: sí" 20 && tocar "Sonido: sí"; then
-    sleep 2
-    hay "Sonido: no" && VIEJA_OK=1
-    cap 03-version-html-sin-sonido
-    sleep 8; adb shell input keyevent KEYCODE_HOME; sleep 6
+  if esperar "Sonido: sí" 10 && tocar "Sonido: sí"; then
+    VIEJA_OK=1; log "OK  versión HTML: botón de sonido tocado (encontrado por texto)"
+  else
+    # El WebView viejo no siempre muestra sus botones a uiautomator: se toca donde está el botón
+    # en la pantalla de 1080x2400 (medido en la captura de la versión HTML).
+    read -r W H < <(adb shell wm size | sed -n 's/.*: \([0-9]*\)x\([0-9]*\).*/\1 \2/p' | tail -1)
+    adb shell input tap $((W * 930 / 1080)) $((H * 300 / 2400)); VIEJA_OK=2
+    log "AVISO versión HTML: botón de sonido tocado por posición"
   fi
-  [ $VIEJA_OK = 1 ] && log "OK  versión HTML instalada y sonido apagado en ella" || log "AVISO no se pudo apagar el sonido en la versión HTML (no se ve su botón)"
+  sleep 2; cap 03-version-html-sin-sonido
+  sleep 8; adb shell input keyevent KEYCODE_HOME; sleep 6
   adb shell am force-stop $PKG
 else
   log "AVISO no se pudo instalar la versión HTML 1.0.1"
@@ -81,8 +85,10 @@ adb logcat -c
 abrir
 if esperar "Iniciar jornada" 25; then log "OK  actualización encima de la versión HTML: abre el menú"; else log "MAL tras actualizar no apareció el menú"; FALLO=1; fi
 cap 04-actualizada
-if [ $VIEJA_OK = 1 ]; then
-  if hay "Sonido: no"; then log "OK  pasó el ajuste de sonido de la versión HTML (Sonido: no)"; else log "MAL no pasó el ajuste de sonido de la versión HTML"; FALLO=1; fi
+if [ $VIEJA_OK != 0 ]; then
+  if hay "Sonido: no"; then log "OK  pasó el ajuste de sonido de la versión HTML (Sonido: no)"
+  elif [ $VIEJA_OK = 1 ]; then log "MAL no pasó el ajuste de sonido de la versión HTML"; FALLO=1
+  else log "AVISO tras actualizar sigue «Sonido: sí» (ver captura 03: puede que el toque por posición no le diera al botón)"; fi
 fi
 
 # 5) Jugar: iniciar jornada y hacer deslizamientos al azar en el tablero

@@ -140,12 +140,14 @@ private fun Encabezado(juego: Juego, compacto: Boolean) {
             buildAnnotatedString {
                 append("LECO "); withStyle(SpanStyle(color = Verde)) { append("MATH") }; append(" GAME")
             },
-            style = disp(if (compacto) 26.sp else 34.sp, spacing = .04).copy(lineHeight = if (compacto) 26.sp else 34.sp)
+            style = disp(if (compacto) 26.sp else 34.sp, spacing = .04).copy(lineHeight = if (compacto) 26.sp else 34.sp),
+            modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp)
         )
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             BasicText(
                 "JORNADA ${juego.jornada} · ${if (juego.jornada % 2 == 1) "NOCHE" else "MAÑANA"}",
-                style = disp(18.sp, Apagado, .06).copy(fontWeight = FontWeight.Bold)
+                style = disp(18.sp, Apagado, .06).copy(fontWeight = FontWeight.Bold),
+                maxLines = 1, softWrap = false
             )
             val texto = "Sonido: " + if (juego.silencio) "no" else "sí"
             BasicText(
